@@ -526,7 +526,7 @@
   function safeUrl(url) {
     try {
       const parsed = new URL(url, window.location.href);
-      return ["https:", "http:"].includes(parsed.protocol) ? escapeHtml(parsed.href) : "#";
+      return parsed.protocol === "https:" && !parsed.username && !parsed.password ? escapeHtml(parsed.href) : "#";
     } catch {
       return "#";
     }

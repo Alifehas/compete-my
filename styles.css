@@ -53,9 +53,6 @@ button, a, select { -webkit-tap-highlight-color: transparent; }
 .nav-link[href="#competitions"] { transition: color .18s ease, transform .18s ease; }
 .nav-link[href="#competitions"]:hover, .nav-link[href="#competitions"]:focus-visible { color: #315f42; transform: translateY(-3px); }
 .nav-link.active { color: var(--green); }
-.nav-cta { display: inline-flex; gap: 12px; align-items: center; background: var(--green); border-radius: 100px; color: white; text-decoration: none; padding: 12px 18px; font-size: 12px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.nav-cta span { color: var(--lime); font-size: 15px; }
-.nav-cta:hover, .nav-cta:focus-visible { transform: translateY(-2px); background: #205541; box-shadow: 0 8px 18px rgba(20,54,46,.17); }
 
 .hero { min-height: 480px; position: relative; overflow: hidden; padding: 75px clamp(24px, 10vw, 154px) 50px; background: var(--green); color: white; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; }
 .hero-slideshow { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
@@ -344,10 +341,8 @@ kbd { border: 1px solid #dde2db; border-radius: 3px; background: #f8f9f6; paddin
   .header-byline { max-width: 96px; font-size: 9px; }
   .header-nav { min-width: 0; gap: 9px; }
   .header-nav .nav-link { display: none; }
-  .header-nav .nav-cta { display: none; }
   .language-picker { padding: 7px 9px; }
   .language-picker select { max-width: 102px; font-size: 16px; }
-  .nav-cta { padding: 10px 12px; font-size: 11px; }
   .hero { min-height: 0; padding: 42px 20px 20px; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: initial; }
   .hero-slide-shade { background: linear-gradient(90deg, rgba(20,54,46,.84), rgba(20,54,46,.66)); }
   .hero-copy { min-width: 0; }
