@@ -1,0 +1,49 @@
+{
+  "description": "Starter list of public announcement pages checked by the scheduled competition monitor. Add trustworthy organiser and federation pages here.",
+  "sources": [
+    {
+      "name": "MARA official announcements",
+      "url": "https://www.mara.gov.my/bm/"
+    },
+    {
+      "name": "Kolej Poly-Tech MARA official announcements",
+      "url": "https://www.kptm.edu.my/"
+    },
+    {
+      "name": "i-GEN / KPTM Alor Setar announcements",
+      "url": "https://t.me/s/InnovationGen2026"
+    },
+    {
+      "name": "i-GEN 2027 announcements",
+      "url": "https://t.me/s/InnovationGen2027"
+    },
+    {
+      "name": "Ministry of Education Malaysia",
+      "url": "https://www.moe.gov.my/"
+    },
+    {
+      "name": "Malaysian Chess Federation announcements",
+      "url": "https://malaysiachess.org/announcement/"
+    },
+    {
+      "name": "Kangaroo Math Malaysia",
+      "url": "https://kangaroomath.com.my/"
+    },
+    {
+      "name": "Kancil Science Malaysia",
+      "url": "https://kancilscience.my/"
+    },
+    {
+      "name": "Beaver Malaysia",
+      "url": "https://beaver.my/"
+    },
+    {
+      "name": "Pentas competitions",
+      "url": "https://www.pentas.app/competitions"
+    },
+    {
+      "name": "Malaysia junior badminton calendar (third-party)",
+      "url": "https://stevesbadminton.com/local-junior-tournaments-malaysia-2027-q1/"
+    }
+  ]
+}

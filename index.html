@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#143b32" />
+    <meta name="description" content="Find Malaysian competitions for secondary students aged 13–17." />
+    <title>Compete MY — Find your next challenge</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="competitions.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Compete MY home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>compete<span class="brand-my">MY</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation" id="mainNavigation">
+        <a class="nav-link active" href="#competitions" data-i18n="navCompetitions">Competitions</a>
+        <a class="nav-link" href="#how-it-works" data-i18n="navHow">How it works</a>
+        <label class="language-picker" for="languageSelect" aria-label="Choose language">
+          <span class="language-symbol" aria-hidden="true">◎</span>
+          <select id="languageSelect" aria-label="Choose language">
+            <option value="en">English</option>
+            <option value="ms">Bahasa Melayu</option>
+          </select>
+        </label>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span><span data-i18n="heroEyebrow">MALAYSIA · SECONDARY SCHOOL</span></div>
+          <h1 id="heroTitle">Find your next<br /><em>big challenge.</em></h1>
+          <p class="hero-lede" data-i18n="heroLede">A hand-picked guide to competitions for Malaysian secondary students aged 13–17.</p>
+          <a class="hero-button" href="#competitions"><span data-i18n="heroButton">Explore competitions</span> <span aria-hidden="true">↓</span></a>
+          <div class="hero-note"><span class="shield-icon" aria-hidden="true">✓</span><span data-i18n="heroNote">Ages 13–17 · Malaysia-wide listings</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="spark spark-one">✦</div>
+          <div class="spark spark-two">✳</div>
+          <div class="hero-card hero-card-main">
+            <div class="medal">✦</div>
+            <span class="hero-card-label" data-i18n="heroCardLabel">YOUR NEXT WIN</span>
+            <strong id="heroCardTitle">Starts with<br />showing up.</strong>
+            <span class="hero-card-foot" data-i18n="heroCardFoot">Curiosity is a superpower.</span>
+          </div>
+          <div class="hero-sticker sticker-top"><span>2027</span><small data-i18n="season">SEASON</small></div>
+          <div class="hero-sticker sticker-bottom"><span>✧</span><small data-i18n="goForIt">GO FOR IT</small></div>
+        </div>
+        <div class="hero-bottom-line"><span data-i18n="heroStep1">01 / DISCOVER</span><span data-i18n="heroStep2">02 / PREPARE</span><span data-i18n="heroStep3">03 / COMPETE</span></div>
+      </section>
+
+      <section class="stats-strip" aria-label="Competition overview" id="overviewStats">
+        <div class="stat-item"><strong id="activeCount">—</strong><span data-i18n="activeListings">active listings</span></div>
+        <div class="stat-item"><strong>03</strong><span data-i18n="competitionCategories">competition categories</span></div>
+        <div class="stat-item"><strong>13–17</strong><span data-i18n="ageRange">student age range</span></div>
+        <div class="updated-stat"><span class="updated-dot"></span><span><span data-i18n="listingsChecked">Listings checked</span> <strong id="lastChecked">—</strong></span></div>
+      </section>
+
+      <section class="directory-section" id="competitions">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-i18n="directoryKicker">THE 2027 DIRECTORY</div>
+            <h2 data-i18n="directoryTitle">Pick your arena.</h2>
+            <p data-i18n="directoryIntro">Find something that fits your interests, then check the organiser’s latest rules and dates.</p>
+          </div>
+          <label class="year-select-wrap" for="yearFilter">
+            <span data-i18n="yearLabel">Competition year</span>
+            <select id="yearFilter" aria-label="Filter by competition year"></select>
+          </label>
+        </div>
+
+        <div class="category-tabs" role="tablist" aria-label="Competition categories">
+          <button class="category-tab selected" type="button" data-category="all" role="tab" aria-selected="true"><span class="tab-icon">✦</span> <span data-i18n="categoryAll">All competitions</span> <span class="tab-count" id="count-all">0</span></button>
+          <button class="category-tab" type="button" data-category="academic" role="tab" aria-selected="false"><span class="tab-icon">⌘</span> <span data-i18n="categoryAcademic">Academic</span> <span class="tab-count" id="count-academic">0</span></button>
+          <button class="category-tab" type="button" data-category="kokurikulum" role="tab" aria-selected="false"><span class="tab-icon">◇</span> <span data-i18n="categoryKokurikulum">Kokurikulum</span> <span class="tab-count" id="count-kokurikulum">0</span></button>
+          <button class="category-tab" type="button" data-category="sports" role="tab" aria-selected="false"><span class="tab-icon">↗</span> <span data-i18n="categorySports">Sports</span> <span class="tab-count" id="count-sports">0</span></button>
+        </div>
+
+        <div class="directory-tools">
+          <label class="search-box" for="searchInput">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search competitions, subjects, or locations…" autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+          <div class="sort-wrap">
+            <label for="sortSelect" data-i18n="sortLabel">Sort by</label>
+            <select id="sortSelect">
+              <option value="deadline" data-i18n="sortDeadline">Nearest deadline</option>
+              <option value="date" data-i18n="sortDate">Competition date</option>
+              <option value="name" data-i18n="sortName">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-line">
+          <span id="resultsText">Loading competitions…</span>
+          <div class="results-actions">
+            <span class="results-hint" data-i18n="mytHint">Dates shown in Malaysia time (MYT)</span>
+            <div class="view-switch" role="group" aria-label="Competition display">
+              <button type="button" id="listViewButton" class="view-button active" aria-pressed="true">☷ <span data-i18n="viewList">List</span></button>
+              <button type="button" id="calendarViewButton" class="view-button" aria-pressed="false">▦ <span data-i18n="viewCalendar">Calendar</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="competition-grid" id="competitionGrid" aria-live="polite"></div>
+        <section class="calendar-panel" id="calendarPanel" aria-label="Competition calendar" hidden>
+          <div class="calendar-main">
+            <div class="calendar-heading">
+              <div>
+                <div class="section-kicker" data-i18n="datesAtGlance">DATES AT A GLANCE</div>
+                <h3 id="calendarMonth">Competition calendar</h3>
+              </div>
+              <div class="calendar-nav">
+                <button type="button" id="previousMonth" aria-label="Previous month">←</button>
+                <button type="button" id="todayMonth" data-i18n="today">Today</button>
+                <button type="button" id="nextMonth" aria-label="Next month">→</button>
+              </div>
+            </div>
+            <div class="calendar-legend"><span><i class="legend-start"></i><span data-i18n="starts">Starts</span></span><span><i class="legend-end"></i><span data-i18n="ends">Ends</span></span><span><i class="legend-range"></i><span data-i18n="continues">Continues through month</span></span></div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span data-i18n="monday">Mon</span><span data-i18n="tuesday">Tue</span><span data-i18n="wednesday">Wed</span><span data-i18n="thursday">Thu</span><span data-i18n="friday">Fri</span><span data-i18n="saturday">Sat</span><span data-i18n="sunday">Sun</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid" role="grid" aria-labelledby="calendarMonth"></div>
+          </div>
+          <aside class="calendar-ranges">
+            <div class="range-heading"><span class="section-kicker" data-i18n="thisMonth">THIS MONTH</span><span id="calendarEventCount">0 events</span></div>
+            <h4 data-i18n="competitionDates">Competition dates</h4>
+            <p class="range-intro" data-i18n="rangeIntro">Each listing shows the first and last day of the competition.</p>
+            <div id="calendarRangeList" class="calendar-range-list"></div>
+          </aside>
+        </section>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-mark">⌕</span>
+          <h3 data-i18n="emptyTitle">No competitions found</h3>
+          <p data-i18n="emptyMessage">Try another keyword or switch to a different category.</p>
+          <button type="button" id="resetFilters" data-i18n="resetFilters">Show all competitions</button>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-title">
+            <div class="section-kicker" data-i18n="headsUp">A QUICK HEADS-UP</div>
+          <h2 data-i18n="beforeSignup">Before you sign up.</h2>
+          <p data-i18n="signupIntro">Competition details can change. Use this directory to find opportunities, then confirm the final details with the organiser and a teacher or parent.</p>
+        </div>
+        <div class="how-steps">
+          <article class="how-step"><span class="step-number">01</span><div><h3 data-i18n="stepCategory">Check your category</h3><p data-i18n="stepCategoryText">Age groups, school year, team size, and location rules vary by event.</p></div></article>
+          <article class="how-step"><span class="step-number">02</span><div><h3 data-i18n="stepDeadline">Watch the deadline</h3><p data-i18n="stepDeadlineText">Cards show the registration deadline or when registration is expected to open.</p></div></article>
+          <article class="how-step"><span class="step-number">03</span><div><h3 data-i18n="stepSource">Open the organiser link</h3><p data-i18n="stepSourceText">Confirm fees, requirements, dates, and any travel arrangements at the official source.</p></div></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">C</span><span>compete<span class="brand-my">MY</span></span></a>
+      <p data-i18n="footerMadeFor">Made for curious students across Malaysia.</p>
+      <div class="footer-meta"><span data-i18n="footerAutoHide">Closed registrations and ended competitions disappear automatically.</span><span data-i18n="footerUpdates">New listings are added during regular reviews.</span></div>
+    </footer>
+  </body>
+</html>
