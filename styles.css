@@ -467,3 +467,15 @@ kbd { border: 1px solid #dde2db; border-radius: 3px; background: #f8f9f6; paddin
   .category-tab[data-category="kokurikulum"]:active .tab-icon { animation: puzzle-pop .72s cubic-bezier(.22,.75,.24,1); }
   .category-tab[data-category="sports"]:active .tab-icon { animation: ball-spin .95s cubic-bezier(.22,.7,.25,1); }
 }
+
+
+/* Keep category tabs to a small hover lift. */
+.category-tab { transition: color .24s ease, background-color .24s ease, border-color .24s ease, transform .24s ease; }
+.category-tab:hover, .category-tab:focus-visible { transform: translateY(-2px); }
+.category-tab:hover .tab-icon, .category-tab:focus-visible .tab-icon, .category-tab.selected .tab-icon { transform: none; animation: none; }
+.category-tab[data-category="academic"]:hover .tab-icon, .category-tab[data-category="academic"]:focus-visible .tab-icon, .category-tab[data-category="kokurikulum"]:hover .tab-icon, .category-tab[data-category="kokurikulum"]:focus-visible .tab-icon, .category-tab[data-category="sports"]:hover .tab-icon, .category-tab[data-category="sports"]:focus-visible .tab-icon { transform: none; animation: none; }
+.category-tab .tab-count { transition: color .24s ease, background-color .24s ease; }
+@media (hover: none) {
+  .category-tab:active { transform: translateY(-1px); }
+  .category-tab:active .tab-icon { transform: none; animation: none; }
+}
