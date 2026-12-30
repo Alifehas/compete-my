@@ -11,6 +11,7 @@
       heroEyebrow: "MALAYSIA · SECONDARY SCHOOL", heroTitle: "Find your next<br><em>big challenge.</em>",
       heroLede: "A hand-picked guide to competitions for Malaysian secondary students aged 13–17.",
       heroButton: "Explore competitions", heroNote: "Ages 13–17 · Malaysia-wide listings",
+      pauseBackground: "Pause slideshow", playBackground: "Resume slideshow",
       heroCardLabel: "YOUR NEXT WIN", heroCardTitle: "Starts with<br>showing up.", heroCardFoot: "Curiosity is a superpower.",
       season: "SEASON", goForIt: "GO FOR IT", heroStep1: "01 / DISCOVER", heroStep2: "02 / PREPARE", heroStep3: "03 / COMPETE",
       monday: "Mon", tuesday: "Tue", wednesday: "Wed", thursday: "Thu", friday: "Fri", saturday: "Sat", sunday: "Sun",
@@ -52,6 +53,7 @@
       heroEyebrow: "MALAYSIA · SEKOLAH MENENGAH", heroTitle: "Cari cabaran<br><em>hebat anda.</em>",
       heroLede: "Panduan pilihan pertandingan untuk pelajar sekolah menengah di Malaysia berumur 13–17 tahun.",
       heroButton: "Jelajahi pertandingan", heroNote: "Umur 13–17 · Senarai seluruh Malaysia",
+      pauseBackground: "Jeda tayangan", playBackground: "Sambung tayangan",
       heroCardLabel: "KEMENANGAN SETERUSNYA", heroCardTitle: "Bermula dengan<br>berani mencuba.", heroCardFoot: "Rasa ingin tahu ialah kuasa anda.",
       season: "MUSIM", goForIt: "TERUSKAN", heroStep1: "01 / TEROKA", heroStep2: "02 / BERSEDIA", heroStep3: "03 / BERTANDING",
       monday: "Isn", tuesday: "Sel", wednesday: "Rab", thursday: "Kha", friday: "Jum", saturday: "Sab", sunday: "Ahd",
@@ -115,10 +117,17 @@
   const calendarViewButton = document.querySelector("#calendarViewButton");
   const languageSelect = document.querySelector("#languageSelect");
   const categoryButtons = [...document.querySelectorAll(".category-tab")];
+  const backgroundToggle = document.querySelector("#backgroundToggle");
+  const backgroundToggleLabel = backgroundToggle.querySelector(".background-toggle-label");
+  const backgroundToggleIcon = backgroundToggle.querySelector(".background-toggle-icon");
+  const heroSlides = [...document.querySelectorAll(".hero-slide")];
   const today = malaysiaToday();
   let language = initialLanguage();
   let selectedCategory = "all";
   let currentView = "list";
+  let heroSlideIndex = Math.max(0, heroSlides.findIndex((slide) => slide.classList.contains("is-active")));
+  let heroSlideTimer = null;
+  let backgroundIsPlaying = heroSlides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const available = directory.competitions.filter((event) => !hasEnded(event, today) && !registrationHasClosed(event, today));
   const years = [...new Set(available.map((event) => event.year || Number(event.eventStart.slice(0, 4))))].sort((a, b) => b - a);
@@ -130,6 +139,8 @@
   document.querySelector("#activeCount").textContent = String(available.length).padStart(2, "0");
   updateCategoryCounts(available);
   render();
+  if (backgroundIsPlaying) startBackgroundSlideshow();
+  else updateBackgroundToggle();
 
   function initialLanguage() {
     try { return localStorage.getItem("compete-my-language") === "ms" ? "ms" : "en"; }
@@ -165,7 +176,44 @@
     document.querySelector("#calendarPanel").setAttribute("aria-label", words.calendarLabel);
     document.querySelector("#previousMonth").setAttribute("aria-label", words.previousMonth);
     document.querySelector("#nextMonth").setAttribute("aria-label", words.nextMonth);
+    updateBackgroundToggle();
     renderYearOptions();
+  }
+
+  function updateBackgroundToggle() {
+    const label = t(backgroundIsPlaying ? "pauseBackground" : "playBackground");
+    backgroundToggleLabel.textContent = label;
+    backgroundToggleIcon.textContent = backgroundIsPlaying ? "Ⅱ" : "▶";
+    backgroundToggle.setAttribute("aria-label", label);
+    backgroundToggle.setAttribute("aria-pressed", String(!backgroundIsPlaying));
+  }
+
+  function startBackgroundSlideshow() {
+    if (heroSlides.length < 2) return;
+    if (heroSlideTimer) window.clearInterval(heroSlideTimer);
+    backgroundIsPlaying = true;
+    heroSlideTimer = window.setInterval(showNextBackgroundSlide, 6200);
+    updateBackgroundToggle();
+  }
+
+  function pauseBackgroundSlideshow() {
+    if (heroSlideTimer) window.clearInterval(heroSlideTimer);
+    heroSlideTimer = null;
+    backgroundIsPlaying = false;
+    updateBackgroundToggle();
+  }
+
+  function showNextBackgroundSlide() {
+    if (heroSlides.length < 2) return;
+    const outgoing = heroSlides[heroSlideIndex];
+    const nextIndex = (heroSlideIndex + 1) % heroSlides.length;
+    const incoming = heroSlides[nextIndex];
+    outgoing.classList.remove("is-active", "is-leaving");
+    outgoing.classList.add("is-leaving");
+    incoming.classList.remove("is-leaving");
+    incoming.classList.add("is-active");
+    heroSlideIndex = nextIndex;
+    window.setTimeout(() => outgoing.classList.remove("is-leaving"), 1250);
   }
 
   function renderYearOptions() {
@@ -180,6 +228,10 @@
     applyLanguage();
     renderYearOptions();
     render();
+  });
+  backgroundToggle.addEventListener("click", () => {
+    if (backgroundIsPlaying) pauseBackgroundSlideshow();
+    else startBackgroundSlideshow();
   });
 
   categoryButtons.forEach((button) => {
@@ -468,7 +520,7 @@
   }
 
   function categoryIcon(category) {
-    return { academic: "⌘", kokurikulum: "◇", sports: "↗" }[category] || "✦";
+    return { academic: "📖", kokurikulum: "🧩", sports: "⚽" }[category] || "✦";
   }
 
   function safeUrl(url) {
