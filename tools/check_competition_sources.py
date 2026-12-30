@@ -30,6 +30,7 @@ KEYWORDS = (
     "i-gen", "igen", "vecta", "kasukma",
 )
 MAX_NEW_PER_RUN = 200
+MAX_SOURCE_BYTES = 5 * 1024 * 1024
 
 
 class LinkParser(HTMLParser):
@@ -63,7 +64,51 @@ class LinkParser(HTMLParser):
             self.current = None
 
 
+def related_hosts(host: str) -> set[str]:
+    host = host.lower()
+    if host.startswith("www."):
+        return {host, host[4:]}
+    return {host, f"www.{host}"}
+
+
+class HTTPSRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def __init__(self, allowed_hosts: set[str]) -> None:
+        super().__init__()
+        self.allowed_hosts = allowed_hosts
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urllib.parse.urlsplit(newurl)
+        try:
+            valid_port = parsed.port in (None, 443)
+        except ValueError:
+            valid_port = False
+        if (
+            parsed.scheme != "https"
+            or not parsed.hostname
+            or parsed.hostname.lower() not in self.allowed_hosts
+            or parsed.username
+            or parsed.password
+            or not valid_port
+        ):
+            raise urllib.error.HTTPError(newurl, code, "Redirect blocked", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch(url: str) -> tuple[bytes, str]:
+    parsed_url = urllib.parse.urlsplit(url)
+    try:
+        valid_port = parsed_url.port in (None, 443)
+    except ValueError:
+        valid_port = False
+    if (
+        parsed_url.scheme != "https"
+        or not parsed_url.hostname
+        or parsed_url.username
+        or parsed_url.password
+        or not valid_port
+    ):
+        raise ValueError("Only credential-free HTTPS sources on the standard port are allowed.")
+
     request = urllib.request.Request(
         url,
         headers={
@@ -71,8 +116,12 @@ def fetch(url: str) -> tuple[bytes, str]:
             "Accept": "text/html,application/atom+xml,application/rss+xml,application/xml;q=0.9,*/*;q=0.8",
         },
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read(), response.headers.get_content_charset() or "utf-8"
+    opener = urllib.request.build_opener(HTTPSRedirectHandler(related_hosts(parsed_url.hostname)))
+    with opener.open(request, timeout=30) as response:
+        payload = response.read(MAX_SOURCE_BYTES + 1)
+        if len(payload) > MAX_SOURCE_BYTES:
+            raise ValueError("Source response exceeds the 5 MiB limit.")
+        return payload, response.headers.get_content_charset() or "utf-8"
 
 
 def clean_text(value: str) -> str:
@@ -82,9 +131,13 @@ def clean_text(value: str) -> str:
 
 
 def canonical_url(value: str, base: str) -> str:
-    joined = urllib.parse.urljoin(base, value.strip())
-    parsed = urllib.parse.urlsplit(joined)
-    if parsed.scheme not in {"http", "https"}:
+    try:
+        joined = urllib.parse.urljoin(base, value.strip())
+        parsed = urllib.parse.urlsplit(joined)
+        valid_port = parsed.port in (None, 443)
+    except ValueError:
+        return ""
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password or not valid_port:
         return ""
     return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc.lower(), parsed.path.rstrip("/"), parsed.query, ""))
 
@@ -121,7 +174,9 @@ def source_entries(source: dict[str, str]) -> list[dict[str, str]]:
         parser.feed(payload.decode(encoding, errors="replace"))
         for feed_url in parser.feed_urls[:2]:
             resolved = canonical_url(feed_url, source["url"])
-            if not resolved:
+            source_host = urllib.parse.urlsplit(source["url"]).hostname
+            feed_host = urllib.parse.urlsplit(resolved).hostname if resolved else None
+            if not resolved or not source_host or not feed_host or feed_host.lower() not in related_hosts(source_host):
                 continue
             try:
                 feed_payload, _ = fetch(resolved)
@@ -176,7 +231,7 @@ def main() -> int:
             print(f"Checked {source['name']}: {len(entries)} links/items")
         except (KeyError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
             failures += 1
-            print(f"Could not check {source.get('name', 'unnamed source')}: {error}", file=sys.stderr)
+            print(f"Could not check {source.get('name', 'unnamed source')}: {type(error).__name__}.", file=sys.stderr)
             continue
 
         for entry in entries:
