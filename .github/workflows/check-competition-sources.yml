@@ -1,0 +1,36 @@
+name: Check competition sources
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get website files
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Check announcement sources
+        run: python tools/check_competition_sources.py
+
+      - name: Save new candidates for review
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add competition-candidates.json .competition-source-state.json
+          if git diff --cached --quiet; then
+            echo "No new source candidates."
+          else
+            git commit -m "Update competition review queue"
+            git push
+          fi
